@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منيو كشري حمادة | الأصل في بنها</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-yellow: #ffc400;
+            --bg-dark: #121212;
+            --card-bg: #1e1e1e;
+            --text-white: #ffffff;
+            --text-gray: #b3b3b3;
+            --border-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            padding-bottom: 120px;
+        }
+
+        /* --- Header --- */
+        header {
+            background: linear-gradient(180deg, #000 0%, var(--bg-dark) 100%);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--primary-yellow);
+        }
+
+        .logo h1 {
+            color: var(--primary-yellow);
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .logo p {
+            color: #fff;
+            font-size: 1.1rem;
+        }
+
+        /* --- Nav Bar --- */
+        .nav-scroller {
+            position: sticky;
+            top: 0;
+            background: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-list {
+            display: flex;
+            overflow-x: auto;
+            gap: 10px;
+            padding: 0 15px;
+            list-style: none;
+            scrollbar-width: none;
+        }
+
+        .nav-list::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-btn {
+            background: transparent;
+            color: var(--text-white);
+            border: 2px solid var(--primary-yellow);
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .nav-btn.active,
+        .nav-btn:hover {
+            background: var(--primary-yellow);
+            color: #000;
+        }
+
+        /* --- Grid & Cards --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .section-title {
+            color: var(--primary-yellow);
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 40px 0 20px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 20px;
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-yellow);
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary-yellow);
+        }
+
+        .item-head {
+            margin-bottom: 15px;
+        }
+
+        .item-name {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #fff;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* --- Price Tags Styling --- */
+        .prices-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .price-tag {
+            background: #2a2a2a;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            border: 1px solid #444;
+            color: #ddd;
+        }
+
+        .price-tag span {
+            color: var(--primary-yellow);
+            font-weight: 800;
+            font-size: 1rem;
+            margin-right: 3px;
+        }
+
+        /* --- Table Styling --- */
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .price-table td {
+            padding: 8px 0;
+            border-bottom: 1px dashed #333;
+            font-size: 0.95rem;
+        }
+
+        .price-table td:last-child {
+            text-align: left;
+            color: var(--primary-yellow);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* --- Lists (Components) --- */
+        .components-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .components-list li {
+            position: relative;
+            padding-right: 20px;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: #bbb;
+        }
+
+        .components-list li::before {
+            content: '✦';
+            position: absolute;
+            right: 0;
+            color: var(--primary-yellow);
+        }
+
+        .note-box {
+            background: rgba(255, 196, 0, 0.08);
+            border-right: 3px solid var(--primary-yellow);
+            padding: 10px;
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        /* --- Floating Actions --- */
+        .floating-actions {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2000;
+            display: flex;
+            gap: 8px;
+            width: 95%;
+            max-width: 400px;
+            background: rgba(30, 30, 30, 0.95);
+            padding: 8px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            border: 1px solid #444;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .action-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #000;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 10px 0;
+            border-radius: 30px;
+            transition: transform 0.2s;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-call {
+            background: var(--primary-yellow);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: #fff;
+        }
+
+        .btn-messenger {
+            background: #0084FF;
+            color: #fff;
+        }
+
+        .btn-icon {
+            font-size: 1.1rem;
+            margin-left: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .logo h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+                margin-top: 30px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>كشري حمادة</h1>
+            <p>الأصل في بنها - الطعم اللي يشبّع</p>
+        </div>
+    </header>
+
+    <nav class="nav-scroller">
+        <ul class="nav-list">
+            <li><button class="nav-btn active" onclick="filterMenu('all')">الكل</button></li>
+            <li><button class="nav-btn" onclick="filterMenu('koshary')">الكشري</button></li>
+            <li><button class="nav-btn" onclick="filterMenu('tagen')">الطواجن</button></li>
+            <li><button class="nav-btn" onclick="filterMenu('grill')">المشويات</button></li>
+            <li><button class="nav-btn" onclick="filterMenu('swani')">الصواني</button></li>
+            <li><button class="nav-btn" onclick="filterMenu('meals')">الوجبات</button></li>
+            <li><button class="nav-btn" onclick="filterMenu('crepe')">كريب وسوري</button></li>
+            <li><button class="nav-btn" onclick="filterMenu('dessert')">الحلو</button></li>
+        </ul>
+    </nav>
+
+    <div class="container" id="menuContainer">
+
+        <div class="menu-section" id="koshary">
+            <h2 class="section-title">الكشري</h2>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-head"><span class="item-name">كشري سادة</span></div>
+                    <div class="prices-container">
+                        <div class="price-tag">حمادة <span>20</span></div>
+                        <div class="price-tag">سوبر <span>25</span></div>
+                        <div class="price-tag">صاروخ <span>30</span></div>
+                        <div class="price-tag">الأكيل <span>35</span></div>
+                        <div class="price-tag">حمادة الأكيل <span>40</span></div>
+                        <div class="price-tag">العائلي <span>50</span></div>
+                        <div class="price-tag">ملوكي <span>70</span></div>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-head"><span class="item-name">كشري لحوم (لحمة/كبدة/سجق)</span></div>
+                    <div class="prices-container">
+                        <div class="price-tag">صغير <span>40</span></div>
+                        <div class="price-tag">وسط <span>45</span></div>
+                        <div class="price-tag">كبير <span>50</span></div>
+                        <div class="price-tag">سوبر <span>55</span></div>
+                        <div class="price-tag">جامبو <span>60</span></div>
+                        <div class="price-tag">ملوكي <span>70</span></div>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-head"><span class="item-name">كشري فراخ</span></div>
+                    <div class="prices-container">
+                        <div class="price-tag">صغير <span>50</span></div>
+                        <div class="price-tag">وسط <span>60</span></div>
+                        <div class="price-tag">كبير <span>70</span></div>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-head"><span class="item-name">إضافات الكشري</span></div>
+                    <table class="price-table">
+                        <tr>
+                            <td>عدس / حمص</td>
+                            <td><span>5 - 10</span></td>
+                        </tr>
+                        <tr>
+                            <td>تقلية / صلصة</td>
+                            <td><span>5 - 10</span></td>
+                        </tr>
+                        <tr>
+                            <td>شطة / دقة</td>
+                            <td><span>5</span></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-section" id="tagen">
+            <h2 class="section-title">الطواجن (فرن)</h2>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-head"><span class="item-name">طواجن اللحوم والفراخ</span></div>
+                    <table class="price-table">
+                        <tr>
+                            <td>طاجن لحوم (لحمة/كبدة/سجق)</td>
+                            <td><span>30 | 40 | 55</span></td>
+                        </tr>
+                        <tr>
+                            <td>طاجن فراخ</td>
+                            <td><span>35 | 45 | 55</span></td>
+                        </tr>
+                        <tr>
+                            <td>طاجن موتزاريللا (لحوم)</td>
+                            <td><span>45 | 60</span></td>
+                        </tr>
+                        <tr>
+                            <td>طاجن موتزاريللا (فراخ)</td>
+                            <td><span>50 | 70</span></td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="menu-card">
+                    <div class="item-head"><span class="item-name">ميكسات على كشري</span></div>
+                    <table class="price-table">
+                        <tr>
+                            <td>ميكسات لحوم</td>
+                            <td><span>45 | 55</span></td>
+                        </tr>
+                        <tr>
+                            <td>ميكسات فراخ</td>
+                            <td><span>50 | 60</span></td>
+                        </tr>
+                        <tr>
+                            <td>مشكل لحوم (عادي/موتزاريللا/ميكس)</td>
+                            <td><span>80 | 100 | 100</span></td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="menu-card">
+                    <div class="item-head"><span class="item-name">طاجن سادة</span></div>
+                    <div class="prices-container">
+                        <div class="price-tag">عادي <span>25</span></div>
+                        <div class="price-tag">موتزاريللا (ص/ك) <span>40 | 55</span></div>
+                        <div class="price-tag">ميكس كشري (ص/ك) <span>40 | 50</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-section" id="grill">
+            <h2 class="section-title">المشويات (على الفحم)</h2>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-head"><span class="item-name">فراخ وكفتة</span></div>
+                    <table class="price-table">
+                        <tr>
+                            <td>فراخ مشوية (كاملة/نص)</td>
+                            <td><span>280 | 140</span></td>
+                        </tr>
+                        <tr>
+                            <td>فراخ مشوية (ربع صدر/ورك)</td>
+                            <td><span>80 | 70</span></td>
+                        </tr>
+                        <tr>
+                            <td>كفتة مشوية (كيلو/نص/ربع)</td>
+                            <td><span>280 | 140 | 70</span></td>
+                        </tr>
+                    </table>
+                    <div class="note-box">
+                        <strong>ملاحظة:</strong> المشويات تأتي مع (أرز بسمتي + سلطة + طحينة + عيش + مخلل + <strong>ويسكي
+                            حلال</strong>).
+                        <br> * بشرط الطلب يبدأ من نصف فرخة أو نصف كفتة.
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-head"><span class="item-name">بالكيلو والورقة</span></div>
+                    <table class="price-table">
+                        <tr>
+                            <td>كيلو كبدة اسكندراني / سجق</td>
+                            <td><span>240</span></td>
+                        </tr>
+                        <tr>
+                            <td>ورقة كبدة اسكندراني / سجق</td>
+                            <td><span>70</span></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-section" id="swani">
+            <h2 class="section-title">صواني حمادة</h2>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-head">
+                        <span class="item-name">صينية المفتري</span>
+                        <span style="color:var(--primary-yellow); font-weight:900; font-size:1.3rem">300 ج.م</span>
+                    </div>
+                    <ul class="components-list">
+                        <li>½ فرخة + ½ كفتة</li>
+                        <li>2 حواوشي + أرز بسمتي</li>
+                        <li>عيش + سلطة + طحينة + مخلل + ويسكي حلال</li>
+                    </ul>
+                </div>
+                <div class="menu-card">
+                    <div class="item-head">
+                        <span class="item-name">صينية الحبايب</span>
+                        <span style="color:var(--primary-yellow); font-weight:900; font-size:1.3rem">400 ج.م</span>
+                    </div>
+                    <ul class="components-list">
+                        <li>½ فرخة + ¾ كفتة</li>
+                        <li>½ سجق + 3 حواوشي</li>
+                        <li>أرز + عيش + سلطة + طحينة + مخلل + ويسكي حلال</li>
+                    </ul>
+                </div>
+                <div class="menu-card">
+                    <div class="item-head">
+                        <span class="item-name">صينية حمادة</span>
+                        <span style="color:var(--primary-yellow); font-weight:900; font-size:1.3rem">550 ج.م</span>
+                    </div>
+                    <ul class="components-list">
+                        <li>¾ فرخة + كيلو كفتة</li>
+                        <li>½ سجق + 4 حواوشي</li>
+                        <li>أرز + عيش + سلطة + طحينة + مخلل + ويسكي حلال</li>
+                    </ul>
+                </div>
+                <div class="menu-card">
+                    <div class="item-head">
+                        <span class="item-name">صينية اللمة</span>
+                        <span style="color:var(--primary-yellow); font-weight:900; font-size:1.3rem">700 ج.م</span>
+                    </div>
+                    <ul class="components-list">
+                        <li>فرخة كاملة + كيلو ونص كفتة</li>
+                        <li>½ سجق + 5 حواوشي</li>
+                        <li>أرز + عيش + سلطة + طحينة + مخلل + ويسكي حلال</li>
+                    </ul>
+                </div>
+                <div class="menu-card" style="border-color: #fff">
+                    <div class="item-head">
+                        <span class="item-name">صينية العروسة</span>
+                        <span style="color:var(--primary-yellow); font-weight:700;">حسب الطلب</span>
+                    </div>
+                    <p style="color:#aaa; font-size:0.9rem">تُجهز بأي ثمن ومكونات تختاروها.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-section" id="meals">
+            <h2 class="section-title">الوجبات</h2>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-head"><span class="item-name">وجبات الفراخ والكفتة</span></div>
+                    <table class="price-table">
+                        <tr>
+                            <td>ربع فرخة ورك أو ربع كفتة</td>
+                            <td><span>80</span></td>
+                        </tr>
+                        <tr>
+                            <td>ربع فرخة + سيخ كفتة</td>
+                            <td><span>90</span></td>
+                        </tr>
+                        <tr>
+                            <td>ربع فرخة صدر + سيخ كفتة</td>
+                            <td><span>100</span></td>
+                        </tr>
+                    </table>
+                    <div class="note-box">مع أرز وسلطات وعيش.</div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-head"><span class="item-name">وجبات شاورما وميكس</span></div>
+                    <table class="price-table">
+                        <tr>
+                            <td>شاورما فراخ عربي (بطاطس/تومية)</td>
+                            <td><span>80</span></td>
+                        </tr>
+                        <tr>
+                            <td>شاورما فراخ فتة/وجبة (أرز/عيش سوري)</td>
+                            <td><span>100</span></td>
+                        </tr>
+                        <tr>
+                            <td>وجبة ميكس جريل</td>
+                            <td><span>115</span></td>
+                        </tr>
+                        <tr>
+                            <td>وجبة حمادة الأكيل</td>
+                            <td><span>140</span></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-section" id="crepe">
+            <h2 class="section-title">كريب - سوري - سندوتشات</h2>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-head"><span class="item-name">الكريب</span></div>
+                    <table class="price-table">
+                        <tr>
+                            <td>شاورما فراخ / كرسبي</td>
+                            <td><span>70 | 100</span></td>
+                        </tr>
+                        <tr>
+                            <td>بانيه/لحمة/كفتة/سجق/كبدة</td>
+                            <td><span>60 | 90</span></td>
+                        </tr>
+                        <tr>
+                            <td>كريب بطاطس</td>
+                            <td><span>35 | 50</span></td>
+                        </tr>
+                        <tr>
+                            <td>كريب مشكل</td>
+                            <td><span>100</span></td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="menu-card">
+                    <div class="item-head"><span class="item-name">السوري</span></div>
+                    <table class="price-table">
+                        <tr>
+                            <td>شاورما فراخ / كرسبي</td>
+                            <td><span>60 | 90</span></td>
+                        </tr>
+                        <tr>
+                            <td>بانيه/لحمة/كفتة/سجق/كبدة</td>
+                            <td><span>50 | 80</span></td>
+                        </tr>
+                        <tr>
+                            <td>سوري بطاطس</td>
+                            <td><span>25 | 40</span></td>
+                        </tr>
+                        <tr>
+                            <td>مشكل لحوم</td>
+                            <td><span>90</span></td>
+                        </tr>
+                    </table>
+                    <div class="note-box">إضافة بطاطس للكريب أو السوري بـ <strong>10ج</strong></div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-head"><span class="item-name">سندوتشات وحواوشي</span></div>
+                    <table class="price-table">
+                        <tr>
+                            <td>فينو (كفتة/كبدة/سجق)</td>
+                            <td><span>20 | 25 | 30</span></td>
+                        </tr>
+                        <tr>
+                            <td>حواوشي (عادي/وسط/مخصوص)</td>
+                            <td><span>20 | 25 | 30</span></td>
+                        </tr>
+                        <tr>
+                            <td>حواوشي موتزاريللا</td>
+                            <td><span>35 | 50</span></td>
+                        </tr>
+                        <tr>
+                            <td>حواوشي ملوكي</td>
+                            <td><span>50</span></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-section" id="dessert">
+            <h2 class="section-title">الحلو والمشروبات</h2>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-head"><span class="item-name">أرز باللبن</span></div>
+                    <div class="prices-container">
+                        <div class="price-tag">سادة/فرن <span>15</span></div>
+                        <div class="price-tag">كنافة/بسبوسة/مكسرات/كريمة <span>23</span></div>
+                        <div class="price-tag">لوتس/مانجا/أوريو <span>30</span></div>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-head"><span class="item-name">قشطوطة وحلويات</span></div>
+                    <table class="price-table">
+                        <tr>
+                            <td>قشطوطة (صغيرة/كبيرة)</td>
+                            <td><span>35 | 50</span></td>
+                        </tr>
+                        <tr>
+                            <td>قشطوطة (لوتس/بستاشيو/نوتيلا)</td>
+                            <td><span>50</span></td>
+                        </tr>
+                        <tr>
+                            <td>بوركان / برفترول</td>
+                            <td><span>40</span></td>
+                        </tr>
+                        <tr>
+                            <td>ستهم</td>
+                            <td><span>50</span></td>
+                        </tr>
+                        <tr>
+                            <td>بسبوسة مكسرات</td>
+                            <td><span>35</span></td>
+                        </tr>
+                        <tr>
+                            <td>أم علي</td>
+                            <td><span>20</span></td>
+                        </tr>
+                        <tr>
+                            <td>مولتن كيك / ديسباسيتو</td>
+                            <td><span>55 | 30</span></td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="menu-card">
+                    <div class="item-head"><span class="item-name">إضافات ومشروبات</span></div>
+                    <table class="price-table">
+                        <tr>
+                            <td>عيش توست</td>
+                            <td><span>8</span></td>
+                        </tr>
+                        <tr>
+                            <td>سلطة/طحينة/تومية/خيار</td>
+                            <td><span>5 | 10</span></td>
+                        </tr>
+                        <tr>
+                            <td>كبدة أو لحمة زيادة</td>
+                            <td><span>20</span></td>
+                        </tr>
+                        <tr>
+                            <td>كانز</td>
+                            <td><span>15</span></td>
+                        </tr>
+                        <tr>
+                            <td>مياه (صغيرة / كبيرة)</td>
+                            <td><span>5 | 10</span></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="floating-actions">
+        <a href="tel:0133374617" class="action-btn btn-call">
+            <span class="btn-icon">📞</span> اتصل
+        </a>
+        <a href="https://wa.me/201030132780" target="_blank" class="action-btn btn-whatsapp">
+            <span class="btn-icon">💬</span> واتساب
+        </a>
+        <a href="https://web.facebook.com/messages/t/100933779175005" target="_blank" class="action-btn btn-messenger">
+            <span class="btn-icon">📨</span> ماسنجر
+        </a>
+    </div>
+
+    <script>
+        function filterMenu(cat) {
+            const sections = document.querySelectorAll('.menu-section');
+            const btns = document.querySelectorAll('.nav-btn');
+
+            btns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            sections.forEach(sec => {
+                if (cat === 'all') {
+                    sec.style.display = 'block';
+                } else {
+                    if (sec.id === cat) {
+                        sec.style.display = 'block';
+                        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    } else {
+                        sec.style.display = 'none';
+                    }
+                }
+            });
+
+            if (cat !== 'all') {
+                setTimeout(() => window.scrollBy(0, -130), 500);
+            }
+        }
+    </script>
+</body>
+
+</html>
